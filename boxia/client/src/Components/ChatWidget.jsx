@@ -114,7 +114,7 @@ const ChatWidget = () => {
                 onChange={(e) => setInputMessage(e.target.value)}
                 placeholder={isLoading ? "BoxIA écrit..." : "Posez votre question..."}
                 disabled={isLoading}
-                className='bg-transparent text-sm outline-none text-white w-full disabled:opacity-50'
+                className='bg-transparent text-base outline-none text-white w-full disabled:opacity-50'
               />
               <button type="submit" disabled={isLoading} className='disabled:opacity-30'>
                 <SendIcon className='text-sky-400 hover:text-sky-300 cursor-pointer w-5 h-5 transition-colors' />

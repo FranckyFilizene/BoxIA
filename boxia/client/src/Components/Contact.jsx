@@ -67,7 +67,7 @@ const Contact = () => {
                 type="text"
                 value={formData.name}
                 placeholder='Votre nom'
-                className='w-full outline-none bg-transparent text-sm text-white' 
+                className='w-full outline-none bg-transparent text-base text-white' 
               />
             </div>
             
@@ -78,7 +78,7 @@ const Contact = () => {
                 type="email"
                 value={formData.email}
                 placeholder='Votre email'
-                className='w-full outline-none bg-transparent text-sm text-white' 
+                className='w-full outline-none bg-transparent text-base text-white' 
               />
             </div>
           </div>
@@ -89,7 +89,7 @@ const Contact = () => {
             <textarea
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               value={formData.message}
-              className='w-full resize-none outline-none bg-transparent text-sm text-white h-full'
+              className='w-full resize-none text-base outline-none bg-transparent text-white h-full'
               placeholder='Votre message...'></textarea>
           </div>
 
