@@ -1,0 +1,34 @@
+# Logs de package managers
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# DÉPENDANCES (Ignore les modules de ton client ET de ton Server)
+node_modules/
+client/node_modules/
+Server/node_modules/
+
+# DOSSIERS DE PRODUCTION / BUILD
+client/dist/
+client/dist-ssr/
+client/build/
+
+# SÉCURITÉ & CLÉS PRIVÉES (Ignore les fichiers .env des deux côtés)
+.env
+.env.local
+client/.env.local
+Server/.env
+
+# Dossiers et fichiers liés à l'éditeur (VS Code, etc.)
+.vscode/
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

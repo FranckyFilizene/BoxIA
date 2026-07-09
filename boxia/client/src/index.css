@@ -1,1 +1,26 @@
 @import "tailwindcss";
+
+
+/* Style pour les navigateurs basés sur Chrome, Safari et Edge */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px; /* Une barre très fine de 5px */
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #020617; /* La couleur slate-950 de ton fond */
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #38bdf8; /* Ton bleu sky-400 */
+  border-radius: 10px; /* Des angles bien arrondis */
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #0284c7; /* Devient sky-600 au survol */
+}
+
+/* Style pour Firefox */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #38bdf8 #020617;
+}
