@@ -6,7 +6,7 @@ import { MdOutlineSecurity } from "react-icons/md";
 
 const Hero = () => {
   return (
-    <section id='Hero' className='h-screen relative flex text-white justify-center items-center py-2 px-6 md:px-10 overflow-hidden bg-slate-950'>
+    <section id='hero' className='h-screen relative flex text-white justify-center items-center py-2 px-6 md:px-10 overflow-hidden bg-slate-950'>
       
       {/* TEXTE DE GAUCHE : S'affiche au-dessus de l'image sur mobile grâce au z-10 */}
       <div className='w-full md:w-[50%] h-full flex justify-center flex-col space-y-6 p-2 z-10'>

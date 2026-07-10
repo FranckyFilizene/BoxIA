@@ -15,9 +15,12 @@ const ChatWidget = () => {
   ]);
   const [isLoading, setIsLoading] = useState(false);
 
+  // 🎯 Récupération dynamique de l'URL du Backend (En ligne ou Local)
+  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [message]); // S'exécute à chaque fois que le tableau 'message' change
+  }, [message]);
 
   const handleSendMessage = async (e) => {
     e.preventDefault();
@@ -30,7 +33,8 @@ const ChatWidget = () => {
     setIsLoading(true);
 
     try {
-      const res = await axios.post('http://localhost:5000/api/chat', { message: userText });
+      // 🎯 Utilisation de l'URL dynamique ici
+      const res = await axios.post(`${API_URL}/api/chat`, { message: userText });
       if (res.data.reply) {
         setMessages((prev) => [...prev, { text: res.data.reply, sender: "ia" }]);
       }
@@ -43,7 +47,7 @@ const ChatWidget = () => {
   };
 
   return (
-    <div className='fixed bottom-6 right-6 z-50 flex flex-col-reverse items-end gap-4'>
+    <div className='fixed bottom-6 right-6 z-50 flex flex-col-reverse items-end gap-4 font-sans'>
       {/* BOUTON BULLE FLOTTANTE */}
       <div onClick={() => setIsOpen(!isOpen)} className='bg-sky-500 hover:bg-sky-600 text-white shadow-lg shadow-sky-500/20 active:scale-95 transition-all flex justify-center items-center w-14 h-14 cursor-pointer rounded-full'>
         {!isOpen ? <BsChatDotsFill size={26} /> : <MdClose size={26} />}
@@ -91,7 +95,7 @@ const ChatWidget = () => {
               )
             ))}
 
-            {/* PETIT COMPOSANT DE CHARGEMENT VISUEL */}
+            {/* CHARGEMENT VISUEL */}
             {isLoading && (
               <div className='w-full flex justify-start gap-2 items-end animate-pulse'>
                 <div className='bg-slate-800 p-2 rounded-lg text-sky-400 border border-slate-700 h-fit'>
@@ -105,7 +109,7 @@ const ChatWidget = () => {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* FOOTER (L'INPUT) */}
+          {/* FOOTER (INPUT AVEC TEXT-BASE CONTRE LE ZOOM MOBILE) */}
           <footer className='bg-slate-900 p-3 border-t border-slate-800'>
             <form onSubmit={handleSendMessage} className='flex w-full items-center px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 focus-within:border-sky-500 transition-colors gap-2'>
               <input
@@ -114,7 +118,7 @@ const ChatWidget = () => {
                 onChange={(e) => setInputMessage(e.target.value)}
                 placeholder={isLoading ? "BoxIA écrit..." : "Posez votre question..."}
                 disabled={isLoading}
-                className='bg-transparent text-base outline-none text-white w-full disabled:opacity-50'
+                className='bg-transparent text-base outline-none text-white w-full disabled:opacity-50' 
               />
               <button type="submit" disabled={isLoading} className='disabled:opacity-30'>
                 <SendIcon className='text-sky-400 hover:text-sky-300 cursor-pointer w-5 h-5 transition-colors' />
