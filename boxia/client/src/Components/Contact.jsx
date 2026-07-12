@@ -25,7 +25,7 @@ const Contact = () => {
     setSuccess('');
     setIsLoading(true);
     try {
-      const res = await axios.post('http://localhost:5000/api/contact', formData);
+      const res = await axios.post('http://localhost:5000/api/Contact', formData);
       if (res.data.success) {
         setSuccess("Votre message a été envoyé avec succès!");
         setFormData({ name: '', email: '', message: '' });

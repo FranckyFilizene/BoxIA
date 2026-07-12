@@ -22,9 +22,7 @@ const genAI = new GoogleGenerativeAI(
 
 //configuration du transporter Nodemailer (le robot d'envoie)
 const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port: parseInt(process.env.SMTP_PORT || '465'),
-  secure: false,
+  service : 'gmail',
   auth: {
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
@@ -32,7 +30,7 @@ const transporter = nodemailer.createTransport({
 });
 
 //ROUTE -------1-------- POUR API CONTACT
-app.post('/api/contact', async (req, res) => {
+app.post('/api/Contact', async (req, res) => {
   const { name, email, message } = req.body;
 
   //verification que tout les formlaire sont bien remplir
