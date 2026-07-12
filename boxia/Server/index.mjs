@@ -6,7 +6,6 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 
 // Chargement des variables d'environnement
 dotenv.config();
-console.log(process.env.GEMINI_API_KEY);
 
 const app = express();
 const PORT = process.env.PORT || 5000;
