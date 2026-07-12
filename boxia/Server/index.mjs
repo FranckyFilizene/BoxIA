@@ -2,7 +2,8 @@ import express from 'express';
 import dotenv from 'dotenv';
 import nodemailer from 'nodemailer';
 import cors from 'cors';
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import Groq from "groq-sdk";
+
 
 
 // Chargement des variables d'environnement
@@ -16,235 +17,85 @@ app.use(express.json());
 app.use(cors()); //en autorise le react apraler avec mon express
 
 //Initialisation de gemini avec ma cle API securite
-// ===============================
-// CONFIGURATION GEMINI
-// ===============================
-
-const geminiApiKey =
-  process.env.GOOGLE_API_KEY ||
-  process.env.GEMINI_API_KEY;
-
-
-const hasValidGeminiKey =
-  typeof geminiApiKey === "string" &&
-  geminiApiKey.length > 0;
-
-
-const genAI = hasValidGeminiKey
-  ? new GoogleGenerativeAI(geminiApiKey)
-  : null;
-
-
-
-// Prompt système BoxIA
-
-const SYSTEM_INSTRUCTION = `
-Tu es BoxIA, l'assistant IA officiel de BoxIA.
-
-Ton rôle est d'aider les utilisateurs avec des réponses intelligentes,
-claires et professionnelles.
-
-Tu es spécialisé dans :
-
-- Intelligence artificielle
-- Développement Web
-- React.js
-- Tailwind CSS
-- JavaScript
-- Node.js
-- Express.js
-- Java
-- JavaFX
-- PHP
-- Laravel
-- SQL
-- Git et GitHub
-- Technologies modernes
-
-Règles :
-
-- Réponds toujours en français.
-- Sois clair et précis.
-- Donne du code complet quand l'utilisateur demande du code.
-- Explique les erreurs avec des solutions.
-- Utilise un ton professionnel et sympathique.
-`;
-
-
 
 // ===============================
-// FALLBACK SI GEMINI INDISPONIBLE
+// CONFIGURATION GROQ
 // ===============================
 
-function getFallbackReply(message) {
-
-  const text = message.toLowerCase();
-
-
-  if (
-    text.includes("bonjour") ||
-    text.includes("salut") ||
-    text.includes("hello")
-  ) {
-    return "Bonjour 👋 Je suis BoxIA, votre assistant intelligent. Je peux vous aider en programmation, intelligence artificielle et technologies modernes.";
-  }
-
-
-  if (
-    text.includes("react") ||
-    text.includes("frontend")
-  ) {
-    return "React est une bibliothèque JavaScript permettant de créer des interfaces utilisateur modernes avec une approche basée sur les composants.";
-  }
-
-
-  if (
-    text.includes("tailwind")
-  ) {
-    return "Tailwind CSS est un framework CSS utilitaire permettant de créer rapidement des interfaces modernes et responsives.";
-  }
-
-
-  if (
-    text.includes("node") ||
-    text.includes("express")
-  ) {
-    return "Node.js permet d'utiliser JavaScript côté serveur. Express.js est un framework léger pour créer des API REST.";
-  }
-
-
-  return "Je suis BoxIA 🤖. Je peux vous aider avec le développement web, l'IA, la programmation et les nouvelles technologies.";
-}
-
+const groq = new Groq({
+  apiKey: process.env.GROQ_API_KEY
+});
 
 
 // ===============================
 // ROUTE CHAT IA
 // ===============================
 
-app.post("/api/chat", async (req, res) => {
-
+app.post('/api/chat', async (req, res) => {
 
   const { message } = req.body;
 
-
   if (!message) {
-
     return res.status(400).json({
-
       success: false,
-
-      error: "Le message est obligatoire."
-
+      error: "Le message est obligatoire"
     });
-
   }
-
-
-
-  if (!genAI) {
-
-    return res.json({
-
-      success: true,
-
-      reply: getFallbackReply(message)
-
-    });
-
-  }
-
 
 
   try {
 
+    const completion = await groq.chat.completions.create({
 
-    const modelsToTry = [
+      model: "llama-3.3-70b-versatile",
 
-      "gemini-2.0-flash",
+      messages: [
+        {
+          role: "system",
+          content: `
+Tu es BoxIA, un assistant IA professionnel.
 
-      "gemini-2.0-flash-lite"
+Tu aides les utilisateurs avec :
+- développement web
+- React
+- Tailwind CSS
+- JavaScript
+- Node.js
+- intelligence artificielle
 
-    ];
+Réponds toujours en français.
+Sois clair, précis et pédagogique.
+`
+        },
 
-
-
-    for (const modelName of modelsToTry) {
-
-
-      try {
-
-
-        const model = genAI.getGenerativeModel({
-
-          model: modelName,
-
-          systemInstruction: SYSTEM_INSTRUCTION
-
-        });
-
-
-
-        const result =
-          await model.generateContent(message);
-
-
-
-        const response =
-          await result.response;
-
-        console.log("✅ Réponse Gemini :", response.text());
-
-        return res.json({
-
-          success: true,
-
-          reply: response.text()
-
-        });
-
-
-
-      } catch (error) {
-
-        console.error(
-          `Erreur modèle ${modelName}:`,
-          error.message
-        );
-
-      }
-
-    }
-
-
-
-    throw new Error(
-      "Aucun modèle Gemini disponible."
-    );
-
-
-
-  } catch (error) {
-
-
-    console.error(
-      "Erreur Gemini:",
-      error
-    );
-
-
-
-    return res.json({
-
-      success: true,
-
-      reply: getFallbackReply(message)
+        {
+          role: "user",
+          content: message
+        }
+      ]
 
     });
 
 
-  }
+    const reply = completion.choices[0].message.content;
 
+
+    res.json({
+      success: true,
+      reply
+    });
+
+
+  } catch (error) {
+
+    console.error("Erreur Groq :", error);
+
+    res.status(500).json({
+      success: false,
+      error: "Erreur lors de la communication avec l'IA"
+    });
+
+  }
 
 });
 
