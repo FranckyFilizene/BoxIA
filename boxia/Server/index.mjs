@@ -23,7 +23,7 @@ app.use(cors()); //en autorise le react apraler avec mon express
 // ===============================
 
 const groq = new Groq({
-  apiKey: process.env.GEMINI_API_KEY
+  apiKey: process.env.GROQ_API_KEY
 });
 
 
