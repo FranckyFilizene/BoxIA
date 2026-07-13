@@ -168,3 +168,5 @@ app.get('/api/status', (req, res) => {
 app.listen(PORT, () => {
   console.log(`[Server] BoxIA backend démarré sur le port ${PORT}`);
 });
+
+export default app;
